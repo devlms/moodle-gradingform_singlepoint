@@ -39,53 +39,57 @@
 }}
 <div class="gradingform_singlepoint" data-region="gradingform_singlepoint">
     <p class="gradingform_singlepoint-scoring text-muted small">{{scoring}}</p>
-    <table class="generaltable gradingform_singlepoint-table">
-        <thead>
-            <tr>
-                <th scope="col">{{#str}}criterion, gradingform_singlepoint{{/str}}</th>
-                <th scope="col" class="text-end">{{#str}}points, gradingform_singlepoint{{/str}}</th>
+    <table role="table" class="table generaltable gradingform_singlepoint-table">
+        <thead role="rowgroup">
+            <tr role="row">
+                <th scope="col" role="columnheader">{{#str}}criterion, gradingform_singlepoint{{/str}}</th>
+                <th scope="col" role="columnheader" class="gradingform_singlepoint-end">{{#str}}points, gradingform_singlepoint{{/str}}</th>
                 {{#filled}}
-                <th scope="col">{{#str}}mark, gradingform_singlepoint{{/str}}</th>
-                <th scope="col">{{#str}}comment, gradingform_singlepoint{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}mark, gradingform_singlepoint{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}comment, gradingform_singlepoint{{/str}}</th>
                 {{/filled}}
             </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
         {{#criteria}}
-            <tr class="criterion{{#error}} table-danger{{/error}}" data-criterionid="{{id}}">
-                <th scope="row" class="gradingform_singlepoint-standard">
+            <tr role="row" class="criterion{{#error}} table-danger{{/error}}" data-criterionid="{{id}}">
+                <th scope="row" role="rowheader" class="gradingform_singlepoint-standard">
                     <strong>{{shortname}}</strong>
                     <div class="gradingform_singlepoint-description-text">{{{description}}}</div>
                 </th>
-                <td class="text-end text-nowrap">{{points}}</td>
+                <td role="cell" data-label="{{#str}}points, gradingform_singlepoint{{/str}}" class="gradingform_singlepoint-end">{{points}}</td>
                 {{#filled}}
-                <td>
-                    {{#editable}}
-                    <fieldset>
-                        <legend class="gradingform_singlepoint-sronly">{{shortname}}</legend>
-                        {{#levels}}
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" id="{{inputid}}" name="{{name}}[criteria][{{id}}][level]"
-                                value="{{value}}" {{#checked}}checked{{/checked}}>
-                            <label class="form-check-label" for="{{inputid}}"><span class="gradingform_singlepoint-sronly">{{shortname}}: </span>{{label}}</label>
-                        </div>
-                        {{/levels}}
-                    </fieldset>
-                    {{/editable}}
-                    {{^editable}}
-                    {{#chosen}}<span class="badge gradingform_singlepoint-{{chosenclass}}">{{chosen}}</span>{{/chosen}}
-                    {{#frozen}}<input type="hidden" name="{{name}}[criteria][{{id}}][level]" value="{{chosenvalue}}">{{/frozen}}
-                    {{/editable}}
+                <td role="cell" data-label="{{#str}}mark, gradingform_singlepoint{{/str}}">
+                    <div>
+                        {{#editable}}
+                        <fieldset>
+                            <legend class="gradingform_singlepoint-sronly">{{shortname}}</legend>
+                            {{#levels}}
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" id="{{inputid}}" name="{{name}}[criteria][{{id}}][level]"
+                                    value="{{value}}" {{#checked}}checked{{/checked}}>
+                                <label class="form-check-label" for="{{inputid}}"><span class="gradingform_singlepoint-sronly">{{shortname}}: </span>{{label}}</label>
+                            </div>
+                            {{/levels}}
+                        </fieldset>
+                        {{/editable}}
+                        {{^editable}}
+                        {{#chosen}}<span class="badge gradingform_singlepoint-{{chosenclass}}">{{chosen}}</span>{{/chosen}}
+                        {{#frozen}}<input type="hidden" name="{{name}}[criteria][{{id}}][level]" value="{{chosenvalue}}">{{/frozen}}
+                        {{/editable}}
+                    </div>
                 </td>
-                <td>
-                    {{#editable}}
-                    <label for="{{remarkid}}" class="gradingform_singlepoint-sronly">{{#str}}commenton, gradingform_singlepoint, {{shortname}}{{/str}}</label>
-                    <textarea class="form-control" id="{{remarkid}}" name="{{name}}[criteria][{{id}}][remark]" rows="2">{{remark}}</textarea>
-                    {{/editable}}
-                    {{^editable}}
-                    {{{remarkformatted}}}
-                    {{#frozen}}<input type="hidden" name="{{name}}[criteria][{{id}}][remark]" value="{{remark}}">{{/frozen}}
-                    {{/editable}}
+                <td role="cell" data-label="{{#str}}comment, gradingform_singlepoint{{/str}}">
+                    <div>
+                        {{#editable}}
+                        <label for="{{remarkid}}" class="gradingform_singlepoint-sronly">{{#str}}commenton, gradingform_singlepoint, {{shortname}}{{/str}}</label>
+                        <textarea class="form-control" id="{{remarkid}}" name="{{name}}[criteria][{{id}}][remark]" rows="2">{{remark}}</textarea>
+                        {{/editable}}
+                        {{^editable}}
+                        {{{remarkformatted}}}
+                        {{#frozen}}<input type="hidden" name="{{name}}[criteria][{{id}}][remark]" value="{{remark}}">{{/frozen}}
+                        {{/editable}}
+                    </div>
                 </td>
                 {{/filled}}
             </tr>

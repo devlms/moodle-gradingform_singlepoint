@@ -27,6 +27,8 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/grade/grading/lib.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_singlepoint\grades\grader\gradingpanel\external\fetch::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_singlepoint\grades\grader\gradingpanel\external\store::class)]
 /**
  * Tests for the forum grader's grading panel services.
  *

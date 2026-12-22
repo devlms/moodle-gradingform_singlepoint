@@ -24,6 +24,8 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once($CFG->dirroot . '/grade/grading/lib.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_singlepoint_controller::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_singlepoint_instance::class)]
 /**
  * Tests for the single-point rubric controller and instance.
  *

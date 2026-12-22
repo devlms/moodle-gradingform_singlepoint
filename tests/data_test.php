@@ -25,6 +25,7 @@ require_once($CFG->dirroot . '/grade/grading/lib.php');
 require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
 require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\gradingform_singlepoint\privacy\provider::class)]
 /**
  * Privacy, backup and restore tests.
  *

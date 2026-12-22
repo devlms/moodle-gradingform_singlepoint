@@ -4,6 +4,8 @@ An advanced grading method for Moodle: a rubric with one column. Each criterion 
 
 A classic rubric makes you write four or five levels per criterion, and students read the top column and skip the rest. A single-point rubric describes only the target, so the feedback goes where it is needed: what is missing, or what went further. Moodle's own rubric needs at least two levels per criterion with points, and its marking guide asks for a score per criterion; neither has this shape.
 
+![Grading one criterion: the standard, its points, Not yet, Meets or Beyond, and a comment.](docs/screenshots/grading.png)
+
 ## Use it
 
 1. In an assignment or forum, set **Grading method** to **Single-point rubric**.

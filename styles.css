@@ -32,3 +32,114 @@
 .gradingform_singlepoint .gradingform_singlepoint-description-text {
     font-weight: normal;
 }
+
+@media (min-width: 768px) {
+    .gradingform_singlepoint-table th.gradingform_singlepoint-end,
+    .gradingform_singlepoint-table td.gradingform_singlepoint-end {
+        text-align: right;
+    }
+}
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .gradingform_singlepoint-table,
+    .gradingform_singlepoint-table tbody,
+    .gradingform_singlepoint-table tr,
+    .gradingform_singlepoint-table tbody th,
+    .gradingform_singlepoint-table tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .gradingform_singlepoint-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .gradingform_singlepoint-table tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .gradingform_singlepoint-table tbody th,
+    .gradingform_singlepoint-table tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .gradingform_singlepoint-table tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .gradingform_singlepoint-table tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
+    }
+
+    .gradingform_singlepoint-table tbody td[data-label] > div {
+        justify-self: stretch;
+    }
+}
+
+/* The assignment grader shows this in a side panel as narrow as a phone, on any screen. */
+[data-region="grade-panel"] .gradingform_singlepoint-table,
+[data-region="grade-panel"] .gradingform_singlepoint-table tbody,
+[data-region="grade-panel"] .gradingform_singlepoint-table tr,
+[data-region="grade-panel"] .gradingform_singlepoint-table tbody th,
+[data-region="grade-panel"] .gradingform_singlepoint-table tbody td {
+    display: block;
+    width: 100%;
+}
+
+[data-region="grade-panel"] .gradingform_singlepoint-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+[data-region="grade-panel"] .gradingform_singlepoint-table tbody tr {
+    padding: .75rem .5rem;
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+[data-region="grade-panel"] .gradingform_singlepoint-table tbody th,
+[data-region="grade-panel"] .gradingform_singlepoint-table tbody td {
+    padding: .2rem 0;
+    border: 0;
+    background: none;
+    text-align: start;
+    white-space: normal;
+}
+
+[data-region="grade-panel"] .gradingform_singlepoint-table tbody td[data-label] {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: .75rem;
+    align-items: baseline;
+    justify-items: start;
+}
+
+[data-region="grade-panel"] .gradingform_singlepoint-table tbody td[data-label]::before {
+    content: attr(data-label);
+    color: var(--bs-secondary-color, #5b6269);
+    font-size: .875rem;
+    font-weight: 400;
+}
+
+[data-region="grade-panel"] .gradingform_singlepoint-table tbody td[data-label] > div {
+    justify-self: stretch;
+}
